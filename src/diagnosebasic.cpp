@@ -226,8 +226,8 @@ bool DiagnoseBasic::overwriteFiles() const
                    m_MOInfo->managedGame()->getModMappings().keys().first() != "";
   if (checkDirs) {
     bool empty = true;
-    for (auto dir : m_MOInfo->managedGame()->getModMappings().keys()) {
-      auto mapDir = QDir(dirname).filePath(dir);
+    for (auto mapping : m_MOInfo->managedGame()->getModMappings().keys()) {
+      auto mapDir = QDir(dirname).filePath(mapping);
       if (QDir(mapDir).exists()) {
         empty = QDir(mapDir).count() == 2;  // account for . and ..
       }

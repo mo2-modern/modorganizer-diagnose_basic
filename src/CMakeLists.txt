@@ -4,6 +4,6 @@ find_package(mo2-cmake CONFIG REQUIRED)
 find_package(mo2-uibase CONFIG REQUIRED)
 
 add_library(diagnose_basic SHARED)
-mo2_configure_plugin(diagnose_basic WARNINGS OFF)
+mo2_configure_plugin(diagnose_basic WARNINGS OFF WERROR ON)
 target_link_libraries(diagnose_basic PRIVATE mo2::uibase)
 mo2_install_plugin(diagnose_basic)
